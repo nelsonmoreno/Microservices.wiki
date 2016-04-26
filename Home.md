@@ -6,7 +6,7 @@ Si bien no existe una definición precisa de este estilo arquitectónico, hay ci
 
 Un grupo de microservicios convertidos en una API (Application program interface) puede definirse como un sistema distribuido ya que debido a que cada uno de estos puede ser desplegado en una computadora diferente y seguir brindando al usuario la impresión de estar interactuando con un solo sistema.
 
-Bajo acoplamiento y alta cohesión (https://en.wikipedia.org/wiki/Cohesion_%28computer_science%29)
+Bajo acoplamiento y alta cohesión [Wikipedia](https://en.wikipedia.org/wiki/Cohesion_%28computer_science%29)
 
 ### Origen de los microservicios
 
