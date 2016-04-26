@@ -111,3 +111,34 @@ Por omisión Spring Boot busca el archivo de configuración application.yml, el 
     server:
       port: 8761   # HTTP (Tomcat) port
 
+Esta configuración indica que el servicio de registro no será a su vez un cliente del mismo y que la dirección y puerto del servidor Eureka serán localhost y 8761 respectivamente.
+
+**Microservicio AccountService**
+
+La siguiente es la aplicación del microservicio: está construida con Spring Boot, usa Spring Data para acceder al repositorio de Accounts utilizando JPA y Spring REST para proveer una interfaz RESTFull. Es importante entender que este microservicio no requiere ser desplegado, el código de la aplicación es exactamente con el código de la clase que se muestra a continuación y se inicia con una simple llamada Stand Alone (todos los componentes necesarios para su inicialización y ejecución, incluyendo el servidor de aplicaciones y contenedor REST están embebidos y son exclusivos para el microservicio).
+Sin embargo lo que hace especial a este microservicio es que se registra el mismo en el Service Registro en el momento de la inicialización. 
+La siguiente es una breve descripción de las anotaciones usadas en este microservicio:
+
+
+    @EnableAutoConfiguration define que esta es una aplicación Spring Boot.
+    @EnableDiscoveryClient habilita el registro y descubrimiento de servicios. Esto permite que el microservicio se autoregistre el Service Registry usando el nombre de la aplicación.
+    @Import(AccountsWebApplication.class) es la clase de configuración para todos los demás valores de la aplicación.
+
+
+El siguiente es el código de la clase AccountService:
+
+    @EnableAutoConfiguration
+    @EnableDiscoveryClient
+    @Import(AccountsWebApplication.class)
+    public class AccountsServer {
+
+        @Autowired
+        AccountRepository AccountRepository;
+
+        public static void main(String[] args) {
+            // Will configure using Account-server.yml
+            System.setProperty("spring.config.name", "Account-server");
+
+            SpringApplication.run(AccountsServer.class, args);
+        }
+    }
