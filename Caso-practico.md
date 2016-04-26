@@ -47,3 +47,67 @@ La clase `hello/SampleController.java`
             SpringApplication.run(SampleController.class, args);
         }
     }
+
+### Aplicación práctica Accounts:
+
+Esta aplicación permite a los usuarios registrarse, para ello provee varios microservicios, uno para crear el Account, otro para exponer la interfaz WEB y otro para descubrir los servicios de la aplicación.
+
+**Microservicio ServiceRegistrationServer**
+
+En los casos de CORBA y RMI, cuando se tienen multiples procesos ejecutándose conjuntamente y alguno de estos requiere encontrar al otro, es posible hacerlo con una simple llamada al repositorio central de procesos (ejm: para el caso de JAVA (TestService) InitialContext.doLookup(" services/TestService").  Para el caso de los microservicios existe un componente llamado Eureka que fue creado por los desarrolladores de Netflix, que es un servidor para registrar los microservicios. Eureka es open source y la siguiente es la forma de inicializar este servidor usando Spring Cloud.
+
+    @SpringBootApplication
+    @EnableEurekaServer
+    public class ServiceRegistrationServer {
+        
+        public static void main(String[] args) {
+        // Tell Boot to look for registration-server.yml
+        System.setProperty("spring.config.name", "registration-server");
+        SpringApplication.run(ServiceRegistrationServer.class, args);
+      }
+    }
+
+Spring Cloud fue escrito con Spring Boot el cual permite utilizar Maven para importar los componentes requeridos para correr el producto. El siguiente es el archivo POM  que utiliza esta aplicación:
+
+    <parent>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-parent</artifactId>
+        <version>Angel.SR3</version>  <!-- Name of release train -->
+    </parent>
+    <dependencies>
+        <dependency>
+            <!-- Setup Spring Boot -->
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <!-- Setup Spring MVC & REST, use Embedded Tomcat -->
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <!-- Spring Cloud starter -->
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter</artifactId>
+        </dependency>
+        <dependency>
+            <!-- Eureka for service registration -->
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-eureka-server</artifactId>
+        </dependency>
+    </dependencies>
+
+
+Por omisión Spring Boot busca el archivo de configuración application.yml, el siguiente es el contenido de este archivo para la aplicación del microservicio de  registro:
+
+    # Configure this Discovery Server
+    eureka:
+      instance:
+        hostname: localhost
+      client:  # No auto registrarse como cliente
+        registerWithEureka: false
+        fetchRegistry: false
+
+    server:
+      port: 8761   # HTTP (Tomcat) port
+
