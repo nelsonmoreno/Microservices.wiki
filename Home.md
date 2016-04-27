@@ -20,6 +20,8 @@ Un monolito es el estilo arquitectónico más común para construir aplicaciones
 * Una falla de un módulo o función significa una falla para todo el sistema, por lo que todos los atributos de calidad deben ser garantizadas para todos los componentes, módulos, funciones… del monolito (por ejemplo la autenticación), esto es especialmente frustrante máxime cuando algunos módulos o funciones no requieren ser asegurados o no requieren estar 99.8% de disponibilidad.
 * Un monolito pone todas sus funcionalidades en un solo proceso, generalmente el proceso con el que se inició el servidor de aplicaciones, por lo que si falla este proceso fallaran todas las aplicaciones. Una solución para este caso que hoy se usa en la industria es crear clusters de estos servidores, pero piense en el costo de esto.
 
+![Monolito](http://imagesnel.appspot.com/microservicios/monolithic.png)
+
 En contraste una aplicación con microservicios consta de un conjunto de funcionalidades distribuidas en múltiples servicios separados e independientes de la infraestructura, los datos, las comunicaciones y los lenguajes de programación. Esto significa que:
 
 * Cambiar una función solo impacta a esa función, por lo que solo requiere reiniciar o redesplegar esa función, las demás funciones siguen corriendo sin interrupción.
