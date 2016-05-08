@@ -9,7 +9,7 @@ Un grupo de microservicios convertidos en una API (Application program interface
 Bajo acoplamiento y alta cohesión [Wikipedia](https://en.wikipedia.org/wiki/Cohesion_%28computer_science%29)
 
 ### Origen de los microservicios
-
+[wiki](https://github.com/nelsonmoreno/microservices/wiki)
 Para entender por qué existen los microservicios hay que primero entender la frustración de los desarrolladores de servicios y aplicaciones monolíticas actuales, por lo que en este punto es necesario describir un monolito y encontrar los “puntos de frustración”.
 Un monolito es el estilo arquitectónico más común para construir aplicaciones, que consta básicamente de 3 capas: una interfaz de usuario que generalmente corre en un navegador web, una capa de datos generalmente en un modelo relacional y una capa de aplicación que corre generalmente en un servidor de aplicaciones encargada de recibir las peticiones que provienen del navegador para realizar transacciones del negocio que persisten en el sistema de base de datos. Dicho esto cuales son entonces los “puntos de frustración” de este estilo arquitectónico:
 
@@ -28,3 +28,5 @@ En contraste una aplicación con microservicios consta de un conjunto de funcion
 * Si un a función requiere mayores capacidades de computo (RAM, CPU, …) pues solo esta función recibe el incremento de esta capacidad, las demás no. Esto hace que el cambio sea más rápido, menos complejo y mucho menos costoso.
 * Si una función falla, solo se debe trabajar en la recuperación de un microservicio, las demás funciones o microservicios no se ven afectados y siguen funcionando sin interrupciones. 
 * Las calidades sistémicas que requiere un sola función solo se le proveen a esa función. Por ejemplo si una función requiere un nivel de disponibilidad crítico está y solo esté será puesta en una zona del data center especial y monitoreada con herramientas especializadas para garantizar su buen desempeño; esto permite optimizar el uso de lo recursos de computo, destinándolos  a las funciones que realmente los requieren.
+
+Continue leyendo sobre este tema en la [wiki](https://github.com/nelsonmoreno/microservices/wiki)
